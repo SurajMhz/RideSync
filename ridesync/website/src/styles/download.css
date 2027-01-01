@@ -1,0 +1,53 @@
+/* The look of the sign-up window (components/Download.jsx). */
+.release-dialog {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--text);
+  background: var(--raised);
+  width: min(430px, 100% - 36px);
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity .25s, translate .35s var(--ease), display .35s allow-discrete, overlay .35s allow-discrete;
+}
+.release-dialog[open] { opacity: 1; translate: none; }
+.release-dialog::backdrop { background: rgb(var(--ink) / 68%); opacity: 0; transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
+.release-dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .release-dialog[open] { opacity: 0; translate: 0 18px; }
+  .release-dialog[open]::backdrop { opacity: 0; }
+}
+.release-body { padding: clamp(24px, 5vw, 35px); }
+.release-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.release-close:hover { background: var(--switch); }
+.release-body h2 { font-size: 30px; margin: 28px 0 14px; }
+.release-body p { color: var(--subtle); }
+
+.beta-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.beta-form input {
+  flex: 1 1 200px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  color: var(--text);
+  background: var(--surface);
+}
+.beta-form input::placeholder { color: var(--muted); }
+.beta-submit { min-height: 48px; }
+.beta-submit:disabled { opacity: .7; cursor: progress; }
+.beta-mail { width: 100%; justify-content: center; margin-top: 24px; }
+.release-body .beta-error { flex-basis: 100%; color: var(--accent-light); font-size: 14px; }
+.beta-error a, .beta-note a { text-decoration: underline; text-underline-offset: 3px; }
+.release-body .beta-done { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--text); font-weight: 550; }
+.beta-done svg { color: var(--accent-light); }
+.beta-note { display: block; margin-top: 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }

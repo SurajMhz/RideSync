@@ -1,0 +1,67 @@
+/* The connection map in RideMap.jsx. data-mode moves the phones and data-step
+   lights them up: 0 gets ready, 1 brings friends in, 2 plays together. */
+.ride-map {
+  /* Skips drawing and animating the map while it is off screen. */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 380px;
+  display: grid;
+  align-content: center;
+  height: 100%;
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 58%),
+    var(--surface);
+}
+.ride-map svg { overflow: visible; }
+.ride-map > svg { width: min(100%, 470px); margin-inline: auto; }
+.ride-map figcaption { margin-top: 12px; color: var(--subtle); font-size: 15px; line-height: 1.5; text-align: center; text-wrap: balance; }
+
+.map-range { fill: none; stroke: rgb(var(--paper) / 20%); stroke-dasharray: 2 9; stroke-linecap: round; }
+
+/* A spoke and its phone turn by the same amount in opposite directions, so
+   phones glide around the middle and never tip over. */
+.map-spoke { transform: rotate(var(--angle)); transition: transform .9s var(--ease); }
+.map-phone { transform: translateX(132px) rotate(calc(-1 * var(--angle))); color: var(--subtle); transition: transform .9s var(--ease), opacity .4s, color .4s; }
+.map-node { fill: var(--raised); stroke: rgb(var(--paper) / 32%); transition: fill .5s, stroke .5s; }
+.map-phone text { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; }
+
+/* The host is the middle of a Nearby ride and one of the phones Online. */
+.map-host .map-node, .map-server .map-node { stroke: var(--accent); }
+.map-host .map-phone { color: var(--text); }
+[data-mode="Nearby"] .map-host .map-phone { transform: rotate(calc(-1 * var(--angle))); }
+[data-mode="Nearby"] .map-host :is(.map-link, .map-pulse) { display: none; }
+.map-server { color: var(--text); transform: scale(0); transition: transform .6s var(--ease); }
+[data-mode="Online"] .map-server { transform: none; }
+
+.map-link { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 1; transition: stroke-dashoffset .6s var(--ease) calc(var(--order) * 80ms), opacity .3s; }
+.map-pulse { fill: var(--accent-light); opacity: 0; }
+.map-ripple { fill: none; stroke: var(--accent); opacity: 0; }
+
+/* 0: only you, or you and the server. */
+[data-step="0"] .map-spoke:not(.map-host) .map-link { stroke-dashoffset: 1; opacity: 0; }
+[data-step="0"] .map-spoke:not(.map-host) .map-phone { opacity: .22; }
+[data-step="0"] .map-host .map-node { fill: color-mix(in srgb, var(--accent) 45%, var(--raised)); }
+
+/* 2: one message to everyone, then every phone starts on the same beat. */
+[data-step="2"] .map-pulse { animation: map-pulse 2.6s ease-in-out infinite; }
+[data-step="2"] .map-ripple { animation: map-ripple 2.6s ease-out infinite; }
+[data-step="2"] .map-node { fill: color-mix(in srgb, var(--accent) 45%, var(--raised)); stroke: var(--accent); }
+[data-step="2"] .map-phone { color: var(--text); }
+
+@media (max-width: 740px) {
+  .ride-map > svg { width: min(100%, 290px); }
+}
+
+@keyframes map-pulse {
+  from { opacity: 0; transform: translateX(30px); }
+  6%, 24% { opacity: 1; }
+  30%, to { opacity: 0; transform: translateX(104px); }
+}
+@keyframes map-ripple {
+  from, 30% { opacity: 0; transform: scale(1); }
+  34% { opacity: .9; }
+  75%, to { opacity: 0; transform: scale(1.75); }
+}

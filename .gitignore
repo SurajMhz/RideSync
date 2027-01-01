@@ -1,0 +1,54 @@
+# Private and generated files for the whole project. Each part (mobile,
+# server, website) also has its own .gitignore for its build output.
+
+# Signing keys, passwords and local settings
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+!.env.example
+local.properties
+
+# Installers and archives are too large for Git
+*.apk
+*.aab
+*.zip
+
+# Generated output and dependencies
+node_modules/
+build/
+dist/
+*.local
+*.log
+.dart_tool/
+.kotlin/
+
+# Local credentials, device data and release outputs
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.cer
+*.der
+*.ipa
+*.xcarchive/
+*.gpx
+*.db
+*.sqlite*
+.npmrc
+.secrets/
+.signing/
+credentials.json
+google-services.json
+GoogleService-Info.plist
+
+# Local tools and editor state
+.superpowers/
+.github/modernize/
+.claude/
+.codex/
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>RideSync · Music for the ride</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 5v1"/></symbol>
+    <symbol id="i-head" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 13h3q2 0 2 2v4q0 2-2 2a3 3 0 0 1-3-3zm18 0h-3q-2 0-2 2v4q0 2 2 2a3 3 0 0 0 3-3z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1-1-1-3V6q0-3 3-3h7q2 0 3 1"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3v4m7-7v3m-3 4h3M6.5 6.5h.1m10.9 0h.1m-11.1 11h.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m-5 0 5-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-.9l13 7.8q1.7 1.1 0 2.2L8 20.9Q6 22 6 20Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 5q0-1.8 1.8-.8l11.4 6.7q1.7 1.1 0 2.2L5.8 19.8Q4 20.8 4 19Z"/><path stroke-width="3" d="M20 5v14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 5v14m4-7 12-7v14z" stroke-width="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="/icon.svg" alt="">RideSync</div>
+    <span id="mode"><svg><use href="#i-head"/></svg><span id="modeText">Listening solo</span></span>
+    <button id="help" class="icon" aria-label="How RideSync works" title="How RideSync works"><svg><use href="#i-info"/></svg></button>
+  </header>
+  <main>
+    <section class="player" aria-label="Music player">
+      <div class="art"><canvas id="cover" width="900" height="740" aria-hidden="true"></canvas></div>
+      <div class="titleRow">
+        <div class="stretch"><h1 id="song">First Light</h1><p id="artist">RideSync Sessions</p></div>
+        <button class="icon" id="mute" aria-label="Mute this device"><svg><use href="#i-sound"/></svg></button>
+        <input id="volume" type="range" min="0" max="100" value="60" aria-label="Volume on this device">
+      </div>
+      <div class="progress">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek in track" disabled>
+      </div>
+      <div class="times"><span id="elapsed">0:00</span><span id="duration">—</span></div>
+      <div class="transport">
+        <button id="prev" class="icon" title="Previous track" aria-label="Previous track" disabled><svg><use href="#i-back"/></svg></button>
+        <button id="play" class="primary" title="Play" aria-label="Play" disabled><svg><use href="#i-play"/></svg></button>
+        <button id="next" class="icon" title="Next track" aria-label="Next track" disabled><svg><use href="#i-next"/></svg></button>
+      </div>
+      <button id="enable" class="subtle" hidden>Enable audio on this device</button>
+      <audio id="audio" preload="auto" playsinline></audio>
+    </section>
+    <div class="panel">
+      <section class="ride">
+        <div id="solo">
+          <canvas id="route" width="520" height="350" aria-hidden="true"></canvas>
+          <h2>Ride together</h2>
+          <p>Sync your music with friends.<br>Everyone controls their own volume.</p>
+          <div class="actions">
+            <button id="create" class="primary" disabled><svg><use href="#i-people"/></svg>Create ride</button>
+            <button id="join" class="secondary">Join ride</button>
+          </div>
+          <button id="openPhone" class="qr-action" aria-haspopup="dialog"><svg><use href="#i-qr"/></svg>Open on phone</button>
+        </div>
+        <div id="group" hidden>
+          <div class="line"><h2 id="groupTitle">Private ride</h2><button class="secondary" id="exit">Leave ride</button></div>
+          <p id="readiness" role="status"></p>
+          <div class="invite">
+            <div class="invite-code"><code id="code"></code><button class="icon" id="copy" title="Copy invite code" aria-label="Copy invite code"><svg><use href="#i-copy"/></svg></button></div>
+            <button class="qr-action" id="shareRide" aria-haspopup="dialog"><svg><use href="#i-qr"/></svg>Share QR</button>
+          </div>
+          <div id="members"></div>
+        </div>
+      </section>
+      <section class="queue">
+        <div class="line">
+          <div><h2 id="queueTitle">Your queue</h2><p id="stats">Preparing your music…</p></div>
+          <button class="secondary" id="add"><svg><use href="#i-add"/></svg>Add music</button>
+          <input id="picker" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/flac,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple hidden>
+        </div>
+        <ol id="list"></ol>
+        <p id="empty" hidden>Add music to start listening.</p>
+        <div id="privacy"><svg><use href="#i-lock"/></svg><span>Music stays on this device.</span></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <form id="form">
+      <div class="line"><h2 id="modalTitle"></h2><button type="button" class="icon" id="dismiss" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <p id="description"></p>
+      <div id="options"></div>
+      <div id="codeField" hidden>
+        <label for="invite">Invite code or link</label>
+        <input id="invite" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="512" placeholder="Paste a code or invite link">
+      </div>
+      <p id="formError" role="alert" hidden></p>
+      <button id="submit" class="primary" type="submit">Continue</button>
+    </form>
+  </dialog>
+  <dialog id="shareDialog" aria-labelledby="shareTitle" aria-describedby="shareInfo">
+    <div class="line">
+      <h2 id="shareTitle">Open on phone</h2>
+      <button type="button" class="icon" id="shareClose" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p id="shareInfo"></p>
+    <div id="shareDetails" hidden>
+      <canvas id="shareImage" role="img" aria-label="QR code for the link below" hidden></canvas>
+      <div class="link-row">
+        <input id="shareLink" readonly aria-label="Link to share" autocomplete="off" spellcheck="false">
+        <button type="button" class="icon" id="copyLink" title="Copy link" aria-label="Copy link"><svg><use href="#i-copy"/></svg></button>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="saveQr" hidden>Save QR image</button>
+        <button type="button" class="secondary" id="nativeShare" hidden>Share link</button>
+      </div>
+    </div>
+    <p id="shareStatus" role="status"></p>
+  </dialog>
+  <div id="toast" hidden role="status"></div>
+  <noscript>Enable JavaScript to play music and join a ride.</noscript>
+</body>
+</html>

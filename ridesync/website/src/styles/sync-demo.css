@@ -1,0 +1,189 @@
+/* The three phones in SyncDemo.jsx. Sizes inside a phone use cqi, a share of its
+   width, so the same phone fits any screen. SyncDemo.jsx moves the bars. */
+.sync-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  gap: 6%;
+  align-items: center;
+  padding-block: var(--section-space) 0;
+}
+.sync-copy p { margin-top: 20px; max-width: 46ch; font-size: 1.125rem; }
+
+.sync-stage {
+  display: grid;
+  grid-template-columns: 1fr clamp(20px, 5%, 56px) 1.12fr clamp(20px, 5%, 56px) 1fr;
+  align-items: center;
+  padding: clamp(28px, 4.4vw, 56px) clamp(16px, 4vw, 48px) clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(60% 34% at 50% 108%, color-mix(in srgb, var(--sky-low) 38%, transparent), transparent),
+    radial-gradient(116% 88% at 50% 108%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 74%),
+    var(--surface);
+  background-origin: border-box;
+}
+
+.sync-phone { position: relative; container-type: inline-size; min-width: 0; }
+.sync-screen {
+  position: relative;
+  display: grid;
+  padding: 9cqi 9cqi 11cqi;
+  border: 1px solid rgb(var(--paper) / 18%);
+  border-radius: 14cqi;
+  background: var(--raised);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 35%);
+  font-size: 8cqi;
+  line-height: 1.3;
+  transition: transform .7s var(--ease), filter .5s, border-color .5s, box-shadow .5s;
+}
+.sync-host { translate: 0 -5%; }
+.sync-host .sync-screen { border-color: color-mix(in srgb, var(--accent) 65%, transparent); }
+[data-playing="true"] .sync-screen {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 35%), 0 0 44px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+[data-state="behind"] .sync-screen {
+  transform: translateY(8%) rotate(-4deg) scale(.95);
+  border-color: rgb(var(--paper) / 18%);
+  filter: saturate(.25) brightness(.72);
+}
+.sync-link-right + .sync-phone[data-state="behind"] .sync-screen { transform: translateY(8%) rotate(4deg) scale(.95); }
+[data-state="catching"] .sync-screen { transition-duration: 1.2s; }
+
+.sync-hit { position: absolute; inset: 0; border-radius: 14px; }
+.sync-hit[aria-disabled="true"] { cursor: default; }
+.sync-hit:focus-visible { box-shadow: none; }
+@media (hover: hover) {
+  .sync-phone:has(.sync-hit:not([aria-disabled="true"]):hover) .sync-screen { transform: translateY(-2.5%); }
+}
+.sync-phone:has(.sync-hit:not([aria-disabled="true"]):active) .sync-screen { transform: scale(.975); transition-duration: .12s; }
+
+.sync-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8cqi;
+  font-size: 6.5cqi;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sync-host .sync-top span:first-child { color: var(--accent-light); }
+.sync-screen .session-cover { width: 100%; border-radius: 9cqi; }
+.sync-screen strong { margin-top: 9cqi; font-weight: 620; color: var(--text); }
+.sync-artist { color: var(--muted); font-size: 6.5cqi; }
+
+.sync-bars {
+  display: flex;
+  align-items: end;
+  gap: 3cqi;
+  height: 16cqi;
+  margin-top: 7cqi;
+}
+.sync-bars i {
+  flex: 1;
+  height: 100%;
+  border-radius: 2cqi;
+  background: var(--accent);
+  transform: scaleY(.1);
+  transform-origin: bottom;
+}
+
+.sync-progress {
+  height: 3cqi;
+  margin-top: 7cqi;
+  overflow: hidden;
+  border-radius: 2cqi;
+  background: rgb(var(--paper) / 14%);
+}
+/* The song reports its position about four times a second. */
+.sync-progress span { display: block; height: 100%; background: var(--text); transform-origin: left; transition: transform .25s linear; }
+
+.sync-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26cqi;
+  height: 26cqi;
+  margin: 9cqi auto 0;
+  border-radius: 50%;
+  color: var(--background);
+  background: var(--text);
+}
+.sync-button svg { width: 45%; height: 45%; }
+/* Rings show which phone to tap, and stop once it plays. */
+.sync-host .sync-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: sync-ring 2.2s ease-out infinite;
+}
+[data-starting="true"] .sync-host .sync-button::after { animation-duration: .7s; }
+[data-playing="true"] .sync-host .sync-button::after { display: none; }
+
+.sync-badge {
+  position: absolute;
+  top: -5cqi;
+  left: 50%;
+  padding: 2cqi 7cqi;
+  border-radius: var(--pill);
+  color: var(--background);
+  background: var(--accent-light);
+  font-size: 6.5cqi;
+  font-weight: 650;
+  white-space: nowrap;
+  translate: -50% 40%;
+  opacity: 0;
+  transition: opacity .3s, translate .4s var(--ease), background .3s;
+}
+[data-playing="true"] .sync-badge { translate: -50% 0; opacity: 1; }
+[data-state="behind"] .sync-badge { background: var(--text); }
+
+.sync-link { container-type: inline-size; position: relative; height: 2px; background: repeating-linear-gradient(90deg, rgb(var(--paper) / 35%) 0 4px, transparent 4px 8px); }
+.sync-link span {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  box-shadow: 0 0 12px var(--accent);
+  opacity: 0;
+}
+/* From the host outwards on both sides. */
+.sync-link-left { scale: -1 1; }
+.sync-link[data-pulse="send"] span { animation: sync-pulse .65s ease-in-out infinite; }
+.sync-link[data-pulse="check"] span { animation: sync-check 3.2s ease-in-out infinite; }
+
+.sync-status {
+  grid-column: 1 / -1;
+  min-height: 3.1em;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  color: var(--text);
+  font-size: 15px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@keyframes sync-ring {
+  from { opacity: .9; transform: scale(1); }
+  70%, to { opacity: 0; transform: scale(2.1); }
+}
+/* Moves by transform, which costs no layout. 100cqi is the link's length. */
+@keyframes sync-pulse {
+  from { opacity: 0; transform: none; }
+  25%, 75% { opacity: 1; }
+  to { opacity: 0; transform: translateX(calc(100cqi - 10px)); }
+}
+@keyframes sync-check {
+  from { opacity: 0; transform: none; }
+  5%, 15% { opacity: .75; }
+  20%, to { opacity: 0; transform: translateX(calc(100cqi - 10px)); }
+}
+
+@media (max-width: 900px) {
+  .sync-demo { grid-template-columns: 1fr; gap: 40px; }
+}

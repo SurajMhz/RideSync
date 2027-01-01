@@ -6,23 +6,20 @@ RideSync lets a group listen to the same track while each rider uses their own p
 - **Online rides** use a WebSocket server to coordinate phones and browser players.
 - **Solo rides** support playlists and optional GPS recording on the device.
 
-## Explore the source
+## Get started
 
-The initial implementation is split into stacked branches for review. [Browse the complete source and setup guide](https://github.com/SurajMhz/RideSync/tree/docs/setup-and-features/ridesync) or check it out locally.
+[Set up RideSync](ridesync/README.md) or explore the [feature guide](ridesync/FEATURES.md) and [code walkthrough](ridesync/CODE-GUIDE.md).
 
 ```sh
-git clone --branch docs/setup-and-features https://github.com/SurajMhz/RideSync.git
+git clone https://github.com/SurajMhz/RideSync.git
 cd RideSync/ridesync
 ```
 
-| Branch | Changes |
+| Component | Where to start |
 | --- | --- |
-| `feature/ride-server` | Room coordination, browser playback and Windows launchers |
-| `feature/mobile-sync` | Flutter audio, local library, native transports and file transfers |
-| `feature/solo-and-sharing` | Solo recording, ride history and app sharing |
-| `feature/ride-screens` | App entry point, setup, invites, library, lobby and group player |
-| `feature/website` | Product website, music previews and QR tools |
-| `docs/setup-and-features` | Build instructions, code walkthrough and feature guide |
+| Flutter app | [Android setup](ridesync/mobile/deploy/android.md) and [iOS setup](ridesync/mobile/deploy/ios.md) |
+| Ride server and browser player | [Local setup](ridesync/README.md) and [server source](ridesync/server/) |
+| Website and session player | [Website guide](ridesync/website/README.md) |
 
 ## Development status
 

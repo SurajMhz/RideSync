@@ -1,0 +1,3 @@
+# Private installers and local server configuration
+/build/
+/mobile/.env
