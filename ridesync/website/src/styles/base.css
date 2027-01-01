@@ -1,0 +1,146 @@
+/* Colours, fonts and buttons for every page. Loaded by main.jsx. */
+/* The song sets these five (player/usePlayer.js). Registering them lets the
+   browser fade every colour on the page from one song to the next. */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #ff4e3b; }
+@property --accent-light { syntax: "<color>"; inherits: true; initial-value: #ff9b90; }
+@property --sky-high { syntax: "<color>"; inherits: true; initial-value: #ed3728; }
+@property --sky-low { syntax: "<color>"; inherits: true; initial-value: #ff9760; }
+@property --sun { syntax: "<number>"; inherits: true; initial-value: 54; }
+
+:root {
+  color-scheme: dark;
+  --ink: 9 9 10;
+  --paper: 250 250 252;
+  --background: #0b0b0c;
+  --surface: #111112;
+  --raised: #19191b;
+  --switch: #242427;
+  --border: #626269;
+  --text: rgb(var(--paper));
+  --subtle: #d6d6da;
+  --muted: #b5b5bb;
+  --accent: #ff4e3b;
+  --accent-light: #ff9b90;
+  --sky-high: #ed3728;
+  --sky-low: #ff9760;
+  --sun: 54;
+  --selection: #ae3328;
+  --line: rgb(var(--paper) / 15%);
+  --radius: 1.5rem;
+  --pill: 99rem;
+  --gap: clamp(1.5rem, 3vw, 3rem);
+  --gutter: clamp(24px, 7.4vw, 136px);
+  --header: 88px;
+  --section-space: clamp(78px, 8.8vw, 148px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  font-family: "DM Sans Variable", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  font-synthesis: none;
+  scroll-behavior: smooth;
+  transition: --accent .9s, --accent-light .9s, --sky-high .9s, --sky-low .9s, --sun 1.2s var(--ease);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, ul { margin: 0; }
+ol, ul { padding: 0; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+:where(a, p, li, h1, h2, h3, summary) { overflow-wrap: anywhere; }
+:where(button, .guide-link) { white-space: nowrap; }
+:where(button, input, textarea, select) { font: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+svg { flex-shrink: 0; }
+button, a { color: inherit; -webkit-tap-highlight-color: transparent; }
+a { text-decoration: none; }
+button { font: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--background);
+}
+:root { scroll-padding-block: calc(var(--header) + 12px) 16px; }
+main:focus-visible { outline-offset: -3px; }
+::selection { color: var(--text); background: var(--selection); }
+body:has(dialog[open]) { overflow: hidden; }
+
+/* Every page ends with the song's sun going down behind the bars. */
+body::after {
+  content: "";
+  display: block;
+  height: clamp(130px, 13vw, 190px);
+  background:
+    radial-gradient(circle at 50% 100%, #fff2ce min(34%, 92px), transparent calc(min(34%, 92px) + 1px)),
+    radial-gradient(50% 100% at 50% 100%, var(--accent), transparent);
+  mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 11px);
+}
+
+/* Sections rise gently into view. Without scroll timelines they are simply there. */
+@supports (animation-timeline: view()) {
+  :is(.feature-list li, .sync-stage, .phone-strip, .compare-scroll, .ride-map) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+
+.container { width: min(100% - 2 * var(--gutter), 1380px); margin-inline: auto; }
+h2 { font-size: clamp(40px, 4.4vw, 72px); line-height: 1.04; letter-spacing: -.055em; font-weight: 620; }
+p { line-height: 1.55; color: var(--muted); }
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 8px;
+  z-index: 3;
+  background: var(--text);
+  color: var(--background);
+  padding: 12px;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 11px;
+  min-height: 56px;
+  padding: 0 27px;
+  border-radius: var(--pill);
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 660;
+  letter-spacing: -.025em;
+  transition: background .25s, border-color .25s, box-shadow .35s, scale .25s var(--ease);
+}
+.button:active { scale: .97; }
+.button-primary { color: var(--background); background: var(--text); }
+.button-primary:focus-visible { outline-color: var(--text); }
+/* Lights up in the song's colour. */
+.button-primary:hover { box-shadow: 0 8px 36px color-mix(in srgb, var(--accent) 55%, transparent); }
+.button-outline {
+  min-height: 44px;
+  gap: 9px;
+  padding: 0 20px;
+  font-size: 14.5px;
+  font-weight: 560;
+  background: rgb(var(--ink) / 16%);
+  border: 1px solid rgb(var(--paper) / 48%);
+}
+.button-outline:hover { border-color: var(--text); background: rgb(var(--paper) / 11%); }
+
+@media (max-width: 1000px) {
+  :root { --gutter: 5.2vw; --header: 78px; }
+}
+@media (max-width: 740px) {
+  :root { --gutter: max(20px, 5.7vw); --header: 72px; --section-space: 64px; }
+  .button { padding-inline: 21px; min-height: 50px; font-size: 15px; gap: 8px; }
+  .button-outline { min-height: 44px; padding-inline: 15px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

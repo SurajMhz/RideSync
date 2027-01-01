@@ -1,0 +1,47 @@
+/* The look of the /share/ page (SharePage.jsx and WifiShare.jsx). */
+.share-content { max-width: 34rem; }
+.share-content h1 { font-size: clamp(2.125rem, 5vw, 3.75rem); }
+.share-content .mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 32px 0;
+}
+.share-content .mode-switch button { justify-content: center; padding: 0 8px; }
+.share-content p { color: var(--subtle); }
+.share-content strong { color: var(--text); font-weight: 560; }
+.share-content label { display: block; margin: 24px 0 8px; font-weight: 560; }
+.share-content textarea, .share-content select {
+  display: block;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 100%;
+  padding: 16px;
+  resize: vertical;
+}
+.share-content textarea {
+  font-family: ui-monospace, Consolas, monospace;
+  font-variant-numeric: slashed-zero;
+  overflow-wrap: anywhere;
+}
+.share-content .button { min-height: 48px; padding-inline: 16px; }
+.share-content form .button { margin-top: 20px; width: 100%; }
+.share-content small { color: var(--muted); margin-top: 16px; display: block; line-height: 1.5; font-size: .875rem; }
+.share-content .share-error { margin-top: 12px; color: var(--accent-light); }
+.share-secondary { width: 100%; text-align: center; min-height: 44px; margin-top: 8px; color: var(--subtle); }
+.share-secondary:hover { text-decoration: underline; }
+.qr-result { text-align: center; }
+.qr-result img {
+  width: min(320px, 100%);
+  /* Keep each module a whole number of CSS pixels. */
+  width: round(down, min(360px, 100%), var(--grid));
+  margin: 24px auto;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+.share-actions { display: flex; justify-content: center; gap: 12px; }
+@media (max-width: 380px) {
+  .share-actions { flex-direction: column; }
+}

@@ -1,0 +1,95 @@
+/* The look of the bar at the top (components/Header.jsx). */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--header);
+  z-index: 2;
+  border-bottom: 1px solid transparent;
+  transition: background .35s, border-color .35s;
+}
+.site-header.is-solid { background: var(--background); border-color: var(--line); }
+.header-inner {
+  height: 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9px;
+  font-size: 26px;
+  font-weight: 730;
+  letter-spacing: -.055em;
+}
+.brand img { width: 40px; height: auto; }
+.header-inner .button { justify-self: end; }
+.menu-toggle { display: none; }
+.navigation { display: flex; gap: clamp(25px, 3.15vw, 56px); }
+.navigation a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 490;
+  letter-spacing: -.015em;
+  color: var(--subtle);
+  transition: color .25s;
+}
+.navigation a:hover, .navigation a[aria-current] { color: var(--text); }
+.navigation a::after {
+  content: "";
+  position: absolute;
+  inset: auto 1px 2px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.navigation a:hover::after, .navigation a[aria-current]::after { transform: none; }
+@media (max-width: 840px) {
+  .header-inner { grid-template-columns: 1fr auto auto; column-gap: 14px; }
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    grid-column: 3;
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+  }
+  .navigation {
+    display: none;
+    position: absolute;
+    inset: var(--header) 0 auto;
+    background: var(--background);
+    border-bottom: 1px solid var(--line);
+    padding: 8px var(--gutter) 20px;
+    max-height: calc(100svh - var(--header));
+    overflow-y: auto;
+    gap: 0;
+    box-shadow: 0 20px 30px rgb(var(--ink) / 25%);
+    opacity: 0;
+    translate: 0 -10px;
+    transition: opacity .25s, translate .3s var(--ease), display .3s allow-discrete;
+  }
+  .navigation[data-open="true"] { display: grid; opacity: 1; translate: none; }
+  @starting-style {
+    .navigation[data-open="true"] { opacity: 0; translate: 0 -10px; }
+  }
+  .navigation a { font-size: 18px; min-height: 52px; }
+  .navigation a::after { inset: auto 0 auto auto; width: 7px; height: 7px; border-radius: 50%; }
+  .navigation a:not([aria-current])::after { transform: scale(0); }
+  .brand { font-size: 23px; gap: 6px; }
+  .brand img { width: 33px; }
+}
+@media (max-width: 380px) {
+  .header-inner { column-gap: 8px; }
+  .header-inner .button { padding: 0 12px; }
+  .brand { font-size: 20px; }
+  .brand img { width: 28px; }
+  .header-inner .button svg { display: none; }
+}
