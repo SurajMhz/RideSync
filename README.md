@@ -29,3 +29,7 @@ cd RideSync/ridesync
 This repository contains source code. Bring your own development environment and keep test servers on a trusted network. No hosted service or signed installer is provided. Configure rides while parked.
 
 Keep signing keys, passwords, private invites, GPS recordings and personal audio out of commits. Only the project's demo tracks belong in the bundled assets.
+
+## Contributors
+
+[SurajMhz](https://github.com/SurajMhz) leads RideSync. [OpenAI Codex](https://github.com/codex), an AI coding agent, contributed to development, testing, documentation and preparation of the public repository.
